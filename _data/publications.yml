@@ -10,6 +10,14 @@ main:
   #   image: ./assets/img/teaser_example_2.png
   #   notes: Early Accept
 
+  - title: "Real-Time VLAs with World Model Foresight"
+    authors: >-
+      <strong>Kangye Ji</strong>, Lei Bai, Huanan Liu, Ye Li, Hanyun Cui,
+      Liuyang Song, Chenglei Wu, Hongbo Zhang, Yuan Meng, Zhi Wang
+    conference_short: AAAI
+    conference: AAAI Conference on Artificial Intelligence <strong>(AAAI)</strong>, 2027.
+    image: ./assets/img/WM4VLA.webp
+
   - title: "Sparse ActionGen: Accelerating Diffusion Policy with Real-time Pruning"
     authors: <strong>Kangye Ji</strong>, Jianbo Zhou, Yuan Meng, Ye Li, Hanyun Cui, Zhi Wang
     conference_short: ICML

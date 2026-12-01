@@ -1,16 +1,4 @@
 main:
-  - title: "Real-Time VLAs with World Model Foresight"
-    authors: >-
-      <strong>Kangye Ji</strong>, Lei Bai, Huanan Liu, Ye Li, Hanyun Cui,
-      Liuyang Song, Chenglei Wu, Hongbo Zhang, Yuan Meng, Zhi Wang
-    conference_short: Preprint
-    conference: Preprint.
-    placeholder_links: true
-    pdf: ""
-    code: ""
-    page: ""
-    image: ./assets/img/WM4VLA.webp
-
   - title: "ProprioVLA: Proprioceptive Self-Grounding for Vision-Language-Action Policies"
     authors: >-
       <strong>Kangye Ji</strong>, Lei Bai, Zhibo Wang, Boxue Yang, Ye Li,
