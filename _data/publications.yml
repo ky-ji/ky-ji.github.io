@@ -15,7 +15,7 @@ main:
       <strong>Kangye Ji</strong>, Lei Bai, Huanan Liu, Ye Li, Hanyun Cui,
       Liuyang Song, Chenglei Wu, Hongbo Zhang, Yuan Meng, Zhi Wang
     conference_short: AAAI
-    conference: AAAI Conference on Artificial Intelligence <strong>(AAAI)</strong>, 2027.
+    conference: The Association for the Advancement of Artificial Intelligence <strong>(AAAI)</strong>, 2027.
     image: ./assets/img/WM4VLA.webp
 
   - title: "Sparse ActionGen: Accelerating Diffusion Policy with Real-time Pruning"
