@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AGI comes down to giving a Coding Agent a verifiable sandbox. Here is how that view connects evaluation, Real-Sim loops, Twin-as-Policy, and high-density hardware for Physical AGI.">
+  <title>A Verifiable-Sandbox View of Physical AGI | Kangye Ji</title>
+  <script>
+    (function () {
+      var d = document.documentElement, lang = "en";
+      try {
+        var q = new URLSearchParams(window.location.search).get("lang");
+        if (q === "zh" || q === "en") { lang = q; }
+        else {
+          var s = window.localStorage.getItem("blog-lang");
+          if (s === "zh" || s === "en") lang = s;
+        }
+      } catch (e) {}
+      d.setAttribute("data-lang", lang);
+      d.setAttribute("lang", lang === "zh" ? "zh-CN" : "en");
+      if (lang === "zh") document.title = "从可验证 Sandbox 看 Physical AGI | 季康烨";
+    })();
+  </script>
+  <link rel="icon" href="../../assets/img/Tsinghua_University_Logo.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://ky-ji.github.io/blogs/physical-agi-roadmap/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../index.html">
+        <img src="../../assets/img/Tsinghua_University_Logo.svg" alt="" width="22" height="22">
+        <span>Kangye Ji</span>
+      </a>
+      <nav class="nav" aria-label="Primary" data-zh-aria-label="主导航">
+        <a href="../../index.html"><span lang="en">Home</span><span lang="zh">首页</span></a>
+        <a href="../../talks/"><span lang="en">Talks</span><span lang="zh">报告</span></a>
+        <a href="../" class="active"><span lang="en">Blog</span><span lang="zh">博客</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <header class="ar-head">
+    <nav class="breadcrumb" aria-label="Breadcrumb" data-zh-aria-label="面包屑导航">
+      <a href="../"><span lang="en">Blog</span><span lang="zh">博客</span></a>
+      <span aria-hidden="true">›</span>
+      <span><span lang="en">Research Note</span><span lang="zh">研究随笔</span></span>
+      <div class="ar-lang" role="group" aria-label="Language" data-zh-aria-label="语言">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </nav>
+    <h1>
+      <span lang="en">A Verifiable-Sandbox View of Physical AGI</span>
+      <span lang="zh">从可验证 Sandbox 看 Physical AGI</span>
+    </h1>
+    <p class="ar-standfirst" lang="en">AGI comes down to giving a Coding Agent a verifiable sandbox. Applying that idea to a physical world that cannot rewind connects evaluation, Real-Sim loops, policy design, and hardware into one thread.</p>
+    <p class="ar-standfirst" lang="zh">AGI 的本质在于给 Coding Agent 提供可 verify 的 sandbox。把这件事套到不能重来的物理世界上，从 Eval、Env、Policy 到硬件 Interface 的一系列问题其实都是同一条主线。</p>
+    <div class="ar-byline">
+      <span class="avatar-badge" aria-hidden="true">KJ</span>
+      <div class="byline-text">
+        <span lang="en"><a href="../../index.html">Kangye Ji</a></span>
+        <span lang="zh"><a href="../../index.html">季康烨</a></span>
+        <span class="byline-meta" lang="en">Dec 14, 2026 · 9 min read · Sandbox · RLPF · Twin-as-Policy · Hardware Interface</span>
+        <span class="byline-meta" lang="zh">2026 年 12 月 14 日 · 阅读约 9 分钟 · Sandbox · RLPF · Twin-as-Policy · 硬件接口</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="ar-shell">
+    <nav class="ar-toc" aria-label="Contents" data-zh-aria-label="目录">
+      <p class="toc-title"><span lang="en">Contents</span><span lang="zh">目录</span></p>
+      <ol id="toc-list">
+        <li><a href="#tldr"><span lang="en">TL;DR</span><span lang="zh">核心摘要</span></a></li>
+        <li><a href="#sandbox"><span lang="en">Verifiable sandbox</span><span lang="zh">可验证的 Sandbox</span></a></li>
+        <li><a href="#rlpf"><span lang="en">Eval &amp; Env · Real-Sim loop</span><span lang="zh">Eval 与 Env · 实时闭环</span></a></li>
+        <li><a href="#policy"><span lang="en">Policy · Sim as scaling API</span><span lang="zh">Policy · 仿真是扩展接口</span></a></li>
+        <li><a href="#hardware"><span lang="en">Interface · Body + environment</span><span lang="zh">Interface · 本体加环境</span></a></li>
+        <li><a href="#closing"><span lang="en">Closing</span><span lang="zh">结语</span></a></li>
+      </ol>
+    </nav>
+
+    <main class="ar-main">
+
+      <!-- ================================================================= -->
+      <section id="tldr" class="tldr">
+        <p class="tldr-label"><span lang="en">TL;DR</span><span lang="zh">核心摘要</span></p>
+        <p class="tldr-answer" lang="en">The easier a domain is to verify, the faster it gets solved. Embodied AI is hard because it is difficult to standardize and scale a <strong>verifiable sandbox</strong> in the real world.</p>
+        <p class="tldr-answer" lang="zh">越容易 verify 的领域，被解决得越快。具身智能之所以难，是因为很难在真实世界里标准化和规模化一个<strong>可 verify 的 sandbox</strong>。</p>
+        <ul lang="en">
+          <li><strong>Why test-time scaling stalled on real robots.</strong> Drawing K different noise vectors pushes policy pass@K to <strong>95%</strong>, yet test-time scaling fails to lift pass@1 because reality cannot rewind and training a pixel verifier is no different from training the policy itself.</li>
+          <li><strong>Eval and Env · From Real2Sim2Real to a Real-Sim loop.</strong> Real2Sim is easy to verify, while Sim2Real is not. Physical alignment, or RLPF, aligns Simulation with the Real World. Strong priors build the initial Sim, and real physical interaction repairs it, serving first as how the agent acts and second as how it learns.</li>
+          <li><strong>Policy · Simulation is the scaling interface.</strong> Modeling the environment in <a href="https://github.com/ky-ji/Twin-as-Policy/blob/main/README_zh.md">Twin-as-Policy</a> is more fundamental than training small VLA policies or writing CaP and RUA operational code. Parallel simulation reaches <strong>93.3%</strong> on tight-contact tasks with <strong>0.0%</strong> wall hits and needs no policy training.</li>
+          <li><strong>Interface · SFT starts, RL caps, hardware sets throughput.</strong> SFT is human-prior sampling while RL is outcome-guided sampling. Once real-world feedback repairs simulation and sets the ceiling, hardware spanning both body and workspace determines sandbox sampling density.</li>
+        </ul>
+        <ul lang="zh">
+          <li><strong>为什么真机 test-time scaling 屡屡受挫。</strong>换 K 个初始 noise 去推理，策略的 pass@K 其实能达到 <strong>95%</strong>，但想在 test-time 靠 scaling 提高 pass@1 却全部失败了。物理世界不能重来，而在没有物理环境时，获得一个可靠的 verifier 本身和训练 policy 没什么区别。</li>
+          <li><strong>Eval 与 Env · 从单向管道走向 Real ↔ Sim 闭环。</strong>Real2Sim 容易 verify，Sim2Real 很难 verify。物理对齐 RLPF 对齐的对象是 Simulation 和 Real World。Agent 先靠强先验构造 Sim，再通过真实交互去修正 Sim，首先以这种方式去行动，其次以这种方式去学习。</li>
+          <li><strong>Policy · Simulation 是从数据通向算力的接口。</strong>相比用数据训小模型的 VLA 和写操作经验代码的 CaP、RUA，<a href="https://github.com/ky-ji/Twin-as-Policy/blob/main/README_zh.md">Twin-as-Policy</a> 对环境本身的建模更贴近本质，无需训练策略就能做并行 test-time scaling，在紧接触任务上达到 <strong>93.3%</strong> 且保持 <strong>0.0%</strong> 撞墙。</li>
+          <li><strong>Interface · SFT 定起点，RL 定上限，硬件定采样效率。</strong>SFT 是带人类先验的采样，RL 是结果导向的采样。遥操数据给 simulation 提供好起点，真实世界反馈修复建模并决定上限，这就要求硬件把多臂本体与环形、分层操作环境一起设计，最大化单位空间的采样密度。</li>
+        </ul>
+      </section>
+
+      <!-- ================================================================= -->
+      <section id="sandbox">
+        <p class="sec-eyebrow"><span lang="en">1 · The core framework</span><span lang="zh">1 · 核心体系</span></p>
+        <h2>
+          <span lang="en">The easier a domain is to verify, the faster it gets solved</span>
+          <span lang="zh">越容易 verify 的领域，被解决得越快</span>
+        </h2>
+        <p lang="en">
+          I have tried test-time scaling on robot policies many times. Keep the policy weights fixed, feed K different initial noise vectors into the denoising head in parallel, and count a trial as successful if at least one rollout solves the task. Under that metric, pass@K is already very high, reaching <strong>95%</strong>. The policy can clearly generate the right motion. Yet every attempt I made to lift pass@1 at test time failed without exception.
+        </p>
+        <p lang="zh">
+          我曾经无数次尝试在机器人策略上做 test-time scaling。冻住策略权重，用 K 个不同的初始 noise 并行跑去噪头，只要其中有一个成功就算成功。算下来 pass@K 其实非常高，能达到 <strong>95%</strong>，说明策略本身已经能生成正确的动作了。但我尝试在 test-time 通过 scaling 去提高 pass@1，无一例外全部失败了。
+        </p>
+        <p lang="en">
+          Even with works like RoboMonkey that train a separate verifier, building the verifier remains the final bottleneck. In the physical world, you cannot run all K rollouts on hardware and rewind time after a collision. And if you try to judge from pixels alone which action chunk will succeed, learning that verifier from data is essentially no different from learning the policy itself.
+        </p>
+        <p lang="zh">
+          尽管有 RoboMonkey 这样的工作尝试引入验证器，但构建 verifier 依然是最后的瓶颈。物理世界不能重来，你没法在真机上把 K 条轨迹都试一遍再撤回。而如果只看图像去猜哪条轨迹能成，获得一个准确 verifier 本身，其实和训练 policy 就没什么区别了。
+        </p>
+        <p lang="en">
+          Stepping back from robotics, I think the essence of AGI lies in giving a Coding Agent a verifiable sandbox. We have already seen this proven across countless domains, especially mathematics and code. The easier a domain is to verify, the faster it gets solved. Underneath every domain that scales cleanly sits the same four-part structure, an <strong>Eval</strong> that checks outcomes reliably, a reversible <strong>Env</strong> where the agent can branch and retry, a <strong>Policy</strong> that uses priors to search inside that environment, and a standardized <strong>Interface</strong> that runs the loop at scale.
+        </p>
+        <p lang="zh">
+          跳出机器人往回看，我认为 AGI 的本质就在于给 Coding Agent 提供可 verify 的 sandbox。这一点已经在数学、代码等无数领域被证明了，越容易 verify 的领域，被解决得越快。拆开任何一个已经被跑通的领域，底层其实都是同一套四要素体系，一个能可靠检验对错的 <strong>Eval</strong>，一个允许反复回滚试错的 <strong>Env</strong>，一个利用先验在环境里推演搜索的 <strong>Policy</strong>，以及一套标准化、高吞吐的交互 <strong>Interface</strong>。
+        </p>
+
+        <figure class="fig">
+          <div class="fig-head">
+            <h4><span lang="en">Figure 1 · From digital verifiable sandboxes to the four elements needed in the physical world</span><span lang="zh">图 1 · 从数字领域的可验证 Sandbox，到套进物理世界时的四个核心环节</span></h4>
+            <p class="fig-takeaway" lang="en">Digital agents scale pass@1 because sandboxes rewind and verify cheaply. Bringing that loop to robotics ties Eval, Env, Policy, and Hardware Interface into one problem.</p>
+            <p class="fig-takeaway" lang="zh">数字领域的 Coding Agent 能靠算力拉高 pass@1，靠的是低成本回滚与验证。把同一套体系套到物理世界上，Eval、Env、Policy 与硬件 Interface 就自然串成了同一件事。</p>
+          </div>
+          <img lang="en" src="figures/fig1-sandbox.svg" alt="Top panel shows a Coding Agent branching inside a digital verifiable sandbox to scale pass@1; bottom panel maps the same loop onto the physical world across Eval, Env, Policy, and Hardware Interface">
+          <img lang="zh" src="figures/fig1-sandbox.zh.svg" alt="上半部分展示数字领域 Coding Agent 在可验证 Sandbox 中并行试错提升 pass@1，下半部分展示把同一体系套到物理世界后的 Eval、Env、Policy 与硬件 Interface 四个环节">
+          <figcaption lang="en"><em>Color convention.</em> Blue marks verifiable sandboxes, aligned Real-Sim loops, and standardized high-density interfaces. Warm orange marks where unverified real-world execution or static pipelines get stuck.</figcaption>
+          <figcaption lang="zh"><em>配色约定。</em>蓝色代表可验证的 Sandbox、对齐闭环与高密度硬件接口，暖橙色代表真机不可重来或单向流程卡住的地方。</figcaption>
+        </figure>
+
+        <p lang="en">
+          Embodied AI is hard for one simple reason. It is very difficult to standardize and scale a sandbox directly in the physical world. When we project that four-part framework onto reality, every question from benchmark evaluation and environment modeling to policy architecture and hardware design falls into place. And the first question starts with the most intuitive way to build a physical sandbox, simulation.
+        </p>
+        <p lang="zh">
+          而具身之所以这么难，原因也很简单，我们很难直接在真实世界里标准化和规模化一个 sandbox。一旦先把这套四要素体系列清楚，再把它套到物理世界上，从评估、环境、Policy 到硬件设计的一系列工作就不再是零散的想法，而是环环相扣的推论。最先要回答的，就是关于物理 sandbox 最质朴的那个想法，simulation。
+        </p>
+      </section>
+
+      <!-- ================================================================= -->
+      <section id="rlpf">
+        <p class="sec-eyebrow"><span lang="en">2 · Eval and Env</span><span lang="zh">2 · Eval 与 Env</span></p>
+        <h2>
+          <span lang="en">Physical alignment turns one-way Real2Sim2Real into a live Real-Sim loop</span>
+          <span lang="zh">物理对齐 RLPF 对齐的是 Simulation 和 Real World，环境必须是实时迭代的 Loop</span>
+        </h2>
+        <p class="claim" lang="en">Real2Sim is easy to verify, while Sim2Real is hard to verify. Instead of a one-way pipeline, the agent must build Sim from Real priors and repair Sim through Real interaction.</p>
+        <p class="claim" lang="zh">Real2Sim 容易 verify，但 Sim2Real 不容易 verify。未来的范式不是单向管道，而是靠先验构造 Sim、再用真实交互修正 Sim 的实时闭环。</p>
+
+        <p lang="en">
+          The most natural way to build a sandbox for robotics is to turn the real world into simulation and construct the sandbox there. Here we hit an immediate asymmetry. Real2Sim is relatively easy to verify because geometry and visual appearance can be checked directly against camera images. Sim2Real, however, remains hard to verify. How we verify Sim2Real touches evaluation benchmarks, data, environments, policies, and hardware all at once.
+        </p>
+        <p lang="zh">
+          在物理世界里构造 sandbox，最质朴的思想就是将 real world 转化为 simulation，然后在 simulation 中搭起 sandbox。但这里立刻会遇到一个不对称，Real2Sim 是容易 verify 的，外观和几何对齐看一眼图像就能检查，可 Sim2Real 依然不容易 verify。怎么去 verify Sim2Real，一下子就牵动了评估 benchmark、数据、环境、Policy 乃至硬件接口。
+        </p>
+        <p lang="en">
+          Before solving Sim2Real, though, we should ask a more basic question. Is a one-way Real2Sim2Real pipeline even the right framing? Look back at the history of large language models. Moving from RLHF to RLEF was a continuous process of finding cleaner alignment targets, from human preference to code and math execution. The core question for embodied AI today is physical alignment, or RLPF. And what is the object being aligned in RLPF? I think the target is aligning <strong>Simulation and the Real World</strong>.
+        </p>
+        <p lang="zh">
+          但在往下推之前，值得先问一句，传统的单向 Real2Sim2Real 本身是对的吗？如果回顾 LLM 的发展历史，从 RLHF 到 RLEF，本质上是一个不断寻找更扎实对齐对象的过程。放到具身里，现在的核心问题就是物理对齐 RLPF。这里的对齐对象是什么？我认为是对齐 <strong>Simulation 和 Real World</strong>。
+        </p>
+        <p lang="en">
+          Think about how an agent actually understands an object. First, the agent uses its prior to perform Real2Sim. Frontier models such as GPT-6.3 Astra already do a remarkably solid job at this initial step. Still, everything built from vision alone is only a prior. The agent has to physically interact with the real world before it can know hidden physical parameters like weight, center of mass, friction, or surface texture.
+        </p>
+        <p lang="zh">
+          想一想 Agent 认识真实物体的过程就明白了。首先，Agent 通过先验去做 Real2Sim，像现在的 GPT-6.3 Astra 在这一步其实已经做得足够好了。但单靠看建出来的只是先验，Agent 必须真正去和物理世界交互，才能知道这个物体的重量、重心、摩擦和纹理等真实物理参数。
+        </p>
+        <p lang="en">
+          That means the future paradigm should not be a one-shot handoff, rather a live loop iterating continuously between Real and Sim. The agent constructs Sim from Real, doing a better job the stronger its prior becomes, and then uses real physical interaction to correct Sim. First, the agent <strong>acts</strong> in this way during deployment. Second, the agent <strong>learns</strong> in this way over time, distilling those corrections into its own internal capability so the next initial Real2Sim starts even closer to reality.
+        </p>
+        <p lang="zh">
+          所以未来的环境范式不该是一次性的单向交接，而应该是 Real 与 Sim 实时迭代的 Loop。通过 Real 去构造 Sim，先验越强构造得越好，再利用和 Real 的真实交互去修正 Sim。首先，Agent 以这种方式去<strong>行动</strong>。其次，Agent 以同样的方式去<strong>学习</strong>，把交互修正的经验沉淀为内在的能力，让下一次建出来的初始 Sim 更准。行动和学习在这里本来就是同一个循环。
+        </p>
+
+        <figure class="fig">
+          <div class="fig-head">
+            <h4><span lang="en">Figure 2 · From a one-way Real2Sim2Real pipeline to a live Real-Sim loop</span><span lang="zh">图 2 · 从单向的 Real2Sim2Real 走向实时迭代的 Real ↔ Sim Loop</span></h4>
+            <p class="fig-takeaway" lang="en">Visual priors alone cannot observe weight or friction. Closing the loop lets real interaction repair the simulation online while gradually strengthening the prior of the agent.</p>
+            <p class="fig-takeaway" lang="zh">单靠视觉先验测不出重量与摩擦。把单向流程闭合为 Real ↔ Sim 循环后，真实交互既能在当下修正仿真指导行动，又能在长期沉淀为更强的内在先验。</p>
+          </div>
+          <img lang="en" src="figures/fig2-rlpf-loop.svg" alt="Left side shows one-way Real2Sim2Real getting stuck at unverified Sim2Real parameters; right side shows RLPF aligning Simulation and Real World in a continuous loop for both acting and learning">
+          <img lang="zh" src="figures/fig2-rlpf-loop.zh.svg" alt="左侧展示单向 Real2Sim2Real 卡在难以验证的 Sim2Real 参数，右侧展示 RLPF 通过 Real 与 Sim 闭环同时统一行动与学习">
+          <figcaption lang="en"><em>Broad view of Simulation.</em> Simulation here covers any executable physical model that can be rolled out and calibrated, starting from physics engines compiled by coding agents and extending to hybrid world models with live re-sync.</figcaption>
+          <figcaption lang="zh"><em>Simulation 的边界。</em>这里的 Simulation 指一切可推演、可被真实交互修正的物理世界模型，前期可以是编码模型编译的物理引擎，往后也可以自然扩展为带实时重同步的混合世界模型。</figcaption>
+        </figure>
+
+        <p lang="en">
+          Once the environment and evaluation take the shape of a Real-Sim loop, the next question follows directly. Inside this loop, what should the Policy itself look like, and how does it scale with compute?
+        </p>
+        <p lang="zh">
+          当 Eval 和 Env 都收束到 Real ↔ Sim 这个闭环之后，下一个问题就非常自然了。在这个闭环里，Policy 到底应该长什么样，又该怎么吃上算力扩展的红利？
+        </p>
+      </section>
+
+      <!-- ================================================================= -->
+      <section id="policy">
+        <p class="sec-eyebrow"><span lang="en">3 · Policy and scaling</span><span lang="zh">3 · Policy 与算力扩展</span></p>
+        <h2>
+          <span lang="en">Simulation is the interface from data scaling to computation scaling</span>
+          <span lang="zh">Simulation 是从 Data Scaling 走向 Computation Scaling 的接口</span>
+        </h2>
+        <p class="claim" lang="en">Understanding the environment is more fundamental than memorizing operational code or training small reactive policies, because parallel simulation unlocks test-time scaling.</p>
+        <p class="claim" lang="zh">相比操作经验代码和反应式小模型，对环境的认识更本质，而并行 Simulation 让真机策略第一次真正跑通了 test-time scaling。</p>
+
+        <p lang="en">
+          Look back at The Bitter Lesson. Simulation is the ultimate medium for scaling in physical problems for two reasons. More interaction data steadily improves our reconstruction quality, and simulation provides a natural experimental arena where physical trials can actually rewind. Earlier I mentioned how all my attempts at test-time scaling with parallel policy noise failed because reality gives no second chance. Simulation does. We can roll out dozens of branches in parallel and pick the verified path before the real arm moves. In other words, <strong>Simulation is the scaling interface that bridges Data Scaling to Computation Scaling</strong>.
+        </p>
+        <p lang="zh">
+          如果我们再回看 The Bitter Lesson，就会发现 Simulation 其实是物理问题做 Scaling 的最终介质。一方面，交互数据越多，重建和修正的质量就越高。另一方面，simulation 是物理问题天然的实验场。前面提到我在真机上用不同 noise 并行跑去噪头做 test-time scaling 全都失败了，原因是物理世界不能重来。但是仿真可以。我们可以并行地去推演多条轨迹，最后找到最正确的路再去执行。换句话说，<strong>Simulation 就是从 Data Scaling 走向 Computation Scaling 的 interface</strong>。
+        </p>
+        <p lang="en">
+          This is the core idea behind <a href="https://github.com/ky-ji/Twin-as-Policy/blob/main/README_zh.md">Twin-as-Policy</a>, or TaP. Compared with Code-as-Policies and online Robot-Use Agents such as OpenRUA, JustRUA, and HexaShell, TaP sits closer to the essence of the problem. Writing direct control code encodes operational experience, and operational experience breaks whenever the environment shifts or an obstacle moves. Modeling the environment itself is far more stable. Furthermore, compared with the VLA paradigm of collecting large datasets to train a small policy network, TaP requires zero policy training and naturally supports test-time scaling.
+        </p>
+        <p lang="zh">
+          这也是 <a href="https://github.com/ky-ji/Twin-as-Policy/blob/main/README_zh.md">Twin-as-Policy</a> 的核心思想。相比于 CaP 以及 OpenRUA、JustRUA、HexaShell 这类在线 RUA，TaP 更贴近本质。因为直接写控制 code 沉淀的是「操作经验」，而操作经验永远会因为环境变化而失效，对环境本身的认识则稳定得多。此外，相比于 VLA 这种靠堆数据去训练小 policy 的范式，TaP 无需训练策略网络，而且天然就能在部署时做 test-time scaling。
+        </p>
+
+        <figure class="fig">
+          <div class="fig-head">
+            <h4><span lang="en">Figure 3 · Comparing VLA, CaP/RUA, and Twin-as-Policy along with measured test-time scaling</span><span lang="zh">图 3 · VLA、CaP/RUA 与 Twin-as-Policy 的对比，以及实测的并行仿真算力扩展</span></h4>
+            <p class="fig-takeaway" lang="en">By compiling a local physics simulation instead of action scripts, Twin-as-Policy scales monotonically from 71.7% at K=1 to 85.8% at Robust K=32 with 0.0% wall hits.</p>
+            <p class="fig-takeaway" lang="zh">不写死操作脚本，而是把环境编译成本地可执行 Sim 之后，并行推演路数从 K=1 增加到鲁棒 K=32 时成功率单调提升至 85.8%，撞墙急停直接降为 0.0%。</p>
+          </div>
+          <img lang="en" src="figures/fig3-paradigms.svg" alt="Comparison of VLA, CaP/RUA, and Twin-as-Policy above a monotonic test-time scaling curve from K=1 to Robust K=32 across 120 hard-contact seeds">
+          <img lang="zh" src="figures/fig3-paradigms.zh.svg" alt="VLA、CaP/RUA 与 Twin-as-Policy 三种范式的对比，下方为高难接触与障碍套件 120 种子上的单调算力扩展曲线">
+          <figcaption lang="en"><em>Cross-engine benchmark.</em> GPT-6.3 Astra compiles blind MuJoCo twins from raw RGB-D and 12 demos, then plans against black-box ManiSkill3 PhysX 5 across 120 hard-contact and unknown-barrier seeds.</figcaption>
+          <figcaption lang="zh"><em>跨引擎黑盒测试。</em>由 GPT-6.3 Astra 根据盲 RGB-D 和 12 条示教编译本地 MuJoCo 孪生，在黑盒 ManiSkill3 PhysX 5 的 120 个高难接触与未知障碍场景上评测。</figcaption>
+        </figure>
+
+        <div class="tbl-wrap">
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th><span lang="en">Method · GPT-6.3 Astra</span><span lang="zh">同基座 GPT-6.3 Astra</span></th>
+                <th class="num"><span lang="en">Demos</span><span lang="zh">示教</span></th>
+                <th class="num"><span lang="en">Tight contact</span><span lang="zh">紧接触三项</span></th>
+                <th class="num"><span lang="en">11 tasks</span><span lang="zh">官方 11 项</span></th>
+                <th class="num"><span lang="en">Wall hits</span><span lang="zh">撞墙急停</span></th>
+                <th class="num"><span lang="en">Latency</span><span lang="zh">在线延迟</span></th>
+                <th class="num"><span lang="en">Cost</span><span lang="zh">单次费用</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="grp">
+                <td colspan="7"><span lang="en">Online Robot-Use Agents · writing action code on the fly</span><span lang="zh">在线 RUA 范式 · 在线编写操作代码试错</span></td>
+              </tr>
+              <tr>
+                <td>OpenRUA <span class="muted">File-IPC CLI</span></td>
+                <td class="num">0</td>
+                <td class="num">26.7%</td>
+                <td class="num">80.0%</td>
+                <td class="num">20.0%</td>
+                <td class="num">101.2 s</td>
+                <td class="num">$0.14</td>
+              </tr>
+              <tr>
+                <td>JustRUA <span class="muted">Full-history REPL</span></td>
+                <td class="num">0</td>
+                <td class="num">13.3%</td>
+                <td class="num">74.5%</td>
+                <td class="num">20.0%</td>
+                <td class="num">340.1 s</td>
+                <td class="num">$1.23</td>
+              </tr>
+              <tr class="bad">
+                <td>HexaShell <span class="muted">Python cell REPL</span></td>
+                <td class="num">0</td>
+                <td class="num">0.0%</td>
+                <td class="num">54.5%</td>
+                <td class="num">40.0%</td>
+                <td class="num">301.1 s</td>
+                <td class="num">$0.66</td>
+              </tr>
+              <tr class="grp">
+                <td colspan="7"><span lang="en">Twin-as-Policy · modeling the environment for parallel local rollouts</span><span lang="zh">Twin-as-Policy · 建模环境并在本地并行推演</span></td>
+              </tr>
+              <tr class="hi">
+                <td>Twin-as-Policy <span class="muted">Robust K=32</span></td>
+                <td class="num">12</td>
+                <td class="num">93.3%</td>
+                <td class="num">87.3%</td>
+                <td class="num">0.0%</td>
+                <td class="num">1.30 s</td>
+                <td class="num">$0.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-cap" lang="en"><strong>Table 1 · Paired 11-task ManiSkill3-Tabletop benchmark under Franka hardware safety stops.</strong> Five paired seeds per task, 55 trajectories per method, pure blind RGB-D and joint angles. Wall hits report the separate StackCube plus unknown rigid wall test. On RollBall, open-loop TaP gets 1 of 5 paired due to unseen rolling friction and a 20% cross-engine impulse gap causing 280 mm drift, which directly confirms why live Real-Sim feedback from Section 2 is necessary.</p>
+        <p class="tbl-cap" lang="zh"><strong>表 1 · 真机碰撞急停约束下的官方 11 项 ManiSkill3-Tabletop 配对结果。</strong>每任务 5 个配对种子共 55 条轨迹，纯盲 RGB-D 输入。撞墙急停来自独立的未知刚体墙测试。在长距离滚球任务 RollBall 上，开环 TaP 因看不见的桌面滚阻和跨引擎 20% 冲量差异产生 280 mm 纵向偏差，配对仅 1/5，这也从反面印证了第 2 节实时交互修正 Sim 的必要性。</p>
+
+        <p lang="en">
+          Notice in Table 1 that TaP uses twelve demonstrations per task to get started, and still needs real-world feedback to fix dynamic mismatches like RollBall. That leads naturally to the final two pieces of the puzzle, how we should view teleoperation data, and why hardware sits at the very center of scaling Sim2Real.
+        </p>
+        <p lang="zh">
+          仔细看表 1 会发现两个细节，一是 TaP 用了 12 条示教作为起点，二是像 RollBall 这种动态参数未知的任务必须靠真实世界反馈回来修建模。这就顺理成章引出了最后两个问题，我们该怎么看遥操数据和 SFT 的位置，以及为什么说硬件才是决定整个闭环上限的关键。
+        </p>
+      </section>
+
+      <!-- ================================================================= -->
+      <section id="hardware">
+        <p class="sec-eyebrow"><span lang="en">4 · Sampling and Hardware Interface</span><span lang="zh">4 · 采样与硬件 Interface</span></p>
+        <h2>
+          <span lang="en">SFT is a subset of RL, and hardware determines sandbox sampling efficiency</span>
+          <span lang="zh">SFT 是 RL 的子集，而本体加环境的硬件设计直接决定了采样效率</span>
+        </h2>
+        <p class="claim" lang="en">Teleoperation provides a human-prior starting point while real-world RL sets the ceiling, making high-density body-and-workspace hardware the decisive bottleneck of Sim2Real.</p>
+        <p class="claim" lang="zh">遥操数据提供带人类先验的好起点，与真实世界对齐的 RL 才决定上限，因此把本体和环境一起做成高密度、标准化的硬件接口才是 Sim2Real 最关键的一环。</p>
+
+        <p lang="en">
+          Here is another claim that sounds bold at first yet feels obvious once stated plainly. <strong>SFT is a subset of RL.</strong> Both are simply sampling methods. SFT is sampling guided by human priors, whereas RL is sampling guided by outcomes. Across most of AI, SFT acts as a strong starting point and RL determines the final ceiling.
+        </p>
+        <p lang="zh">
+          这里想先抛一个听起来像暴论、细想其实很朴素的判断，<strong>SFT 是 RL 的子集</strong>。它们本质上都是采样方式，SFT 是带着人类先验的采样，而 RL 是结果导向的采样。在绝大多数领域里，SFT 都充当一个好的起点，然后由 RL 来决定上限。
+        </p>
+        <p lang="en">
+          The exact same logic holds for Sim2Real. Having teleoperation data or human interaction data lets us do RL much more effectively. Teleoperation serves as a clean starting point for constructing the simulation and narrowing initial exploration, after which the robot gathers real feedback in the physical world and comes back to repair the simulation model. Alignment with the real world, namely RL, is the ultimate stage.
+        </p>
+        <p lang="zh">
+          对于 Sim2Real 也是一模一样的道理。有了遥操数据或者交互数据，我们才能更好地做 RL。在这里，遥操数据可以作为 simulation 很好的起点，帮建模和搜索先把架子搭起来，然后机器人在真实世界中真正获得物理反馈，再回过头来修复这个 simulation 的建模。归根结底，和真实世界的对齐，也就是 RL，才是最终的方式。
+        </p>
+        <p lang="en">
+          And this brings us straight to hardware, which may well be the single most critical link in Sim2Real. Once real-world RL sets the ceiling, progress is governed directly by the <strong>sampling efficiency of our physical sandbox</strong>. If we want more efficient sampling, we have to define and build better hardware. Crucially, hardware here should never be limited to the robot body alone. It must include the surrounding environment as well.
+        </p>
+        <p lang="zh">
+          讲到这里，就自然落到了硬件上，甚至可以说这才是 Sim2Real 最关键的一环。因为一旦明确了靠真实交互闭环来定上限，硬件就直接决定了物理 sandbox 的<strong>采样效率</strong>。如果我们要更高效地采样，就必须重新定义并做出更好的硬件。而且这里的硬件绝不应该局限于机器人本体，还必须把操作环境包含进来。
+        </p>
+        <p lang="en">
+          Picture what a workspace built explicitly for sampling density looks like. Instead of one single arm facing an mostly empty flat table, we can design a multi-arm system with three heads and six arms working inside a circular workbench with multi-tier surfaces stacked vertically. That geometry maximizes physical sampling density per unit of space. Standardizing and scaling these body-plus-environment stations then gives the upper-level software and Coding Agent harness a far cleaner, uniform interface, turning Sim2Real scaling into repeatable infrastructure.
+        </p>
+        <p lang="zh">
+          不妨设想一下真正围绕采样效率设计的物理沙盒。我们完全可以跳出单臂配一张平桌的传统形态，去设计三头六臂的多臂机械臂，配合环形的操作台和上下分层的台面，从而最大化地提高单位空间的采样密度。当这套「本体加环境」的工位实现标准化和规模化之后，它同时也给上层的软件和 Coding Agent harness 提供了非常干净、统一的接口，Sim2Real 的 scaling 才算真正有了物理载体。
+        </p>
+
+        <figure class="fig">
+          <div class="fig-head">
+            <h4><span lang="en">Figure 4 · From SFT as a warm-start subset of RL to high-density body-and-environment hardware</span><span lang="zh">图 4 · 从「SFT 是 RL 的子集」推导出本体加环境的高密度硬件接口</span></h4>
+            <p class="fig-takeaway" lang="en">Because real-world alignment sets the ceiling above teleoperation, co-designing multi-arm bodies with circular multi-tier workbenches maximizes sandbox sampling density and simplifies the software harness.</p>
+            <p class="fig-takeaway" lang="zh">正因为真机反馈对齐决定了高于遥操的上限，采用多臂构型配合环形、分层操作台才能拉满单位空间的采样密度，并为软件与 Harness 提供统一接口。</p>
+          </div>
+          <img lang="en" src="figures/fig4-sampling-hardware.svg" alt="Left side shows SFT as a human-prior subset inside outcome-guided RL shifting the bottleneck to sandbox sampling efficiency; right side shows a 6-arm hub inside a circular multi-tier workbench with a clean software harness interface">
+          <img lang="zh" src="figures/fig4-sampling-hardware.zh.svg" alt="左侧展示 SFT 作为带人类先验的子集为 RL 提供起点并将瓶颈指向采样效率，右侧展示三头六臂多臂构型、环形操作台与分层台面及统一 Harness 接口">
+          <figcaption lang="en"><em>Why standardized stations generalize.</em> Just as Coding Agents train inside standardized Docker containers on clusters and transfer that capability to arbitrary codebases, high-density physical stations distill strong Real2Sim and interaction priors that transfer out to unstructured environments.</figcaption>
+          <figcaption lang="zh"><em>关于泛化的补充。</em>就像 Coding Agent 在高度标准化的容器集群里训练、最终把能力泛化到任意陌生代码库一样，高密度标准化工位的作用是高效跑通 Real ↔ Sim 闭环，把通用的物理建模与交互先验沉淀进模型，再走向开放场景。</figcaption>
+        </figure>
+      </section>
+
+      <!-- ================================================================= -->
+      <section id="closing">
+        <p class="sec-eyebrow"><span lang="en">Closing</span><span lang="zh">结语</span></p>
+        <h2>
+          <span lang="en">One thread from verifiable sandboxes to physical hardware</span>
+          <span lang="zh">把可验证的 Sandbox 在物理世界真正跑通</span>
+        </h2>
+        <p lang="en">
+          Put all of these pieces together and they tell one simple story. AGI moves forward wherever a Coding Agent gets a verifiable sandbox. Because physical reality cannot rewind, we use strong priors and minimal teleoperation data to build an executable simulation, scale test-time compute through parallel rollouts inside that simulation, and continuously align Simulation with the Real World through real physical feedback. Co-designing multi-arm hardware and tiered circular environments then gives that Real-Sim loop the sampling density and clean software harness it needs to scale.
+        </p>
+        <p lang="zh">
+          把这几块拼回一起，其实讲的只是一条很朴素的逻辑线。AGI 的进展取决于我们能不能给 Coding Agent 提供可 verify 的 sandbox。因为真实物理世界不能重来，我们用强先验和少量遥操起点把环境构造成可执行的 simulation，在并行仿真里跑通从数据到算力的 test-time scaling，再通过真实世界的交互反馈把 Real ↔ Sim 拧成实时修正的闭环，最后用多臂加环形分层台面的标准化硬件把单位空间的采样效率拉满。当 Eval、Env、Policy 和硬件 Interface 围绕同一个物理 sandbox 咬合起来，具身智能的 scaling 路径也就真正清晰了。
+        </p>
+
+        <details class="proto">
+          <summary><span lang="en">Twin-as-Policy benchmark protocol and real Franka validation notes</span><span lang="zh">Twin-as-Policy 评测协议与真实 Franka 验证补充说明</span></summary>
+          <div class="proto-body" lang="en">
+            <p><strong>Cross-engine isolation.</strong> All 11 official ManiSkill3-Tabletop tasks evaluate inside black-box SAPIEN PhysX 5 while Twin-as-Policy compiles blind MuJoCo twins using GPT-6.3 Astra. Automated AST tests verify zero imports of <code>mani_skill</code>, <code>sapien</code>, or benchmark code inside <code>tap_core/</code> and all 11 task plugins.</p>
+            <p><strong>Fair baseline setup.</strong> OpenRUA, JustRUA, HexaShell, and Twin-as-Policy all run on <code>GPT-6.3 Astra</code> with 3D perception helpers disabled, receiving raw blind RGB-D arrays, camera intrinsics and extrinsics, and joint states under a 400-step 20 Hz budget and Franka safety stops above 0.25 N obstacle contact or 120 N table impact. Across 20 held-out seeds and 1,680 trajectories, Robust Twin K=32 reaches 191 of 220 overall, 86.8%, and 187 of 200 on the 10 contact and quasi-static tasks, 93.5%. On real Franka teleoperation fail-to-retry pairs for <code>six_plates</code> and <code>stack_bowls</code>, the calibrated twin ranks real outcomes at 13 of 17, 76.5%, versus 41.2% for a geometry-only baseline. Code and logs are available in <a href="https://github.com/ky-ji/Twin-as-Policy/blob/main/README_zh.md">Twin-as-Policy</a>.</p>
+          </div>
+          <div class="proto-body" lang="zh">
+            <p><strong>跨物理引擎隔离。</strong>全部 11 项官方 ManiSkill3-Tabletop 任务在黑盒 SAPIEN PhysX 5 环境中评测，Twin-as-Policy 由 GPT-6.3 Astra 在 MuJoCo 中盲编本地孪生，并通过 AST 单测强制保证规划内核与全部任务插件零导入评测仿真器代码。</p>
+            <p><strong>公平对比与真机验证。</strong>OpenRUA、JustRUA、HexaShell 与 Twin-as-Policy 均采用同一基座 <code>GPT-6.3 Astra</code>，禁用 3D 感知辅助外挂，仅输入原始盲 RGB-D、相机参数与关节角，统一开启 Franka 碰撞急停监控。在 20 种子共 1,680 条轨迹扩展测试中，Robust Twin K=32 总成功率为 191/220 即 86.8%，除滚球外 10 项接触与准静态任务达 187/200 即 93.5%。在真实 Franka 遥操的 <code>six_plates</code> 与 <code>stack_bowls</code> 失败重试成对排序验证中，同一标定底座准确率达 13/17 即 76.5%，几何基线为 41.2%。完整数据见 <a href="https://github.com/ky-ji/Twin-as-Policy/blob/main/README_zh.md">Twin-as-Policy 仓库</a>。</p>
+          </div>
+        </details>
+
+        <div class="cite">
+          <p class="cite-label"><span lang="en">Citation</span><span lang="zh">引用格式</span></p>
+<pre><code>@misc{ji2026sandbox,
+  author       = {Kangye Ji},
+  title        = {A Verifiable-Sandbox View of Physical AGI},
+  year         = {2026},
+  month        = {December},
+  howpublished = {\url{https://ky-ji.github.io/blogs/physical-agi-roadmap/}}
+}</code></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <span lang="en">Kangye Ji</span>
+      <span lang="zh">季康烨</span>
+      <span lang="en"><a href="../">← All posts</a> &nbsp;·&nbsp; <a href="../../index.html">Homepage</a></span>
+      <span lang="zh"><a href="../">← 全部文章</a> &nbsp;·&nbsp; <a href="../../index.html">个人主页</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var LANG = root.getAttribute("data-lang") === "zh" ? "zh" : "en";
+
+      var TITLES = {
+        en: "A Verifiable-Sandbox View of Physical AGI | Kangye Ji",
+        zh: "从可验证 Sandbox 看 Physical AGI | 季康烨"
+      };
+      var metaDesc = document.querySelector('meta[name="description"]');
+      var DESC = {
+        en: metaDesc ? metaDesc.getAttribute("content") : "",
+        zh: "AGI 的本质在于给 Coding Agent 提供可 verify 的 sandbox。把同一套体系套到物理世界上，将 Eval、Real-Sim 闭环、Twin-as-Policy 与高密度硬件接口串成一条主线。"
+      };
+      var I18N_ATTRS = ["aria-label", "alt", "title"];
+      var langBtns = document.querySelectorAll(".ar-lang button[data-lang]");
+
+      function applyAttrs(lang) {
+        I18N_ATTRS.forEach(function (attr) {
+          document.querySelectorAll("[data-zh-" + attr + "]").forEach(function (n) {
+            if (!n.hasAttribute("data-en-" + attr)) n.setAttribute("data-en-" + attr, n.getAttribute(attr) || "");
+            n.setAttribute(attr, n.getAttribute("data-" + lang + "-" + attr));
+          });
+        });
+      }
+
+      function setLang(lang, fromUser) {
+        LANG = lang === "zh" ? "zh" : "en";
+        root.setAttribute("data-lang", LANG);
+        root.setAttribute("lang", LANG === "zh" ? "zh-CN" : "en");
+        document.title = TITLES[LANG];
+        if (metaDesc) metaDesc.setAttribute("content", DESC[LANG]);
+        langBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-lang") === LANG ? "true" : "false");
+        });
+        applyAttrs(LANG);
+        if (fromUser) {
+          try { localStorage.setItem("blog-lang", LANG); } catch (e) {}
+          try {
+            var u = new URL(window.location.href);
+            u.searchParams.set("lang", LANG);
+            history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+          } catch (e) {}
+          onScroll();
+        }
+      }
+
+      langBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          var next = b.getAttribute("data-lang");
+          if (next !== LANG) setLang(next, true);
+        });
+      });
+
+      var sections = Array.prototype.slice.call(document.querySelectorAll(".ar-main section[id]"));
+      var links = {};
+      document.querySelectorAll("#toc-list a").forEach(function (a) {
+        links[a.getAttribute("href").slice(1)] = a;
+      });
+      var bar = document.getElementById("progress-bar");
+      function onScroll() {
+        var y = window.scrollY + window.innerHeight * 0.28;
+        var current = sections[0];
+        sections.forEach(function (s) { if (s.offsetTop <= y) current = s; });
+        Object.keys(links).forEach(function (k) { links[k].classList.toggle("active", current && k === current.id); });
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = (h > 0 ? Math.min(100, window.scrollY / h * 100) : 0) + "%";
+      }
+
+      setLang(LANG, false);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      onScroll();
+    })();
+  </script>
+</body>
+</html>

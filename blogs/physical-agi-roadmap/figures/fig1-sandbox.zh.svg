@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 356" width="740" height="356" role="img" aria-label="数字领域之所以快是因为 Coding Agent 拥有可验证的 Sandbox，而具身智能需要围绕不能重来的物理世界重构 Eval、Env、Policy 与硬件 Interface">
+  <title>数字领域之所以快是因为 Coding Agent 拥有可验证的 Sandbox，而具身智能需要围绕不能重来的物理世界重构 Eval、Env、Policy 与硬件 Interface</title>
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 z" fill="#202124"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 z" fill="#80868b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 z" fill="#1a73e8"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 z" fill="#d96b27"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-variant-numeric: tabular-nums; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+  <rect width="740" height="356" fill="#ffffff"/>
+
+  <text x="12" y="22" font-size="11" font-weight="700" letter-spacing="0.05em" fill="#0b57d0">A. 数字领域（数学与代码） 越容易 verify，被解决得越快</text>
+  <rect x="14" y="54" width="142" height="58" rx="9" fill="#f8f9fa" stroke="#3c4043" stroke-width="1.3"/>
+  <text x="85" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#202124">Coding Agent</text>
+  <text x="85" y="97" text-anchor="middle" font-size="10.5" fill="#5f6368">并行采样 K 条候选</text>
+  <rect x="196" y="38" width="340" height="92" rx="10" fill="#f3f7fe" stroke="#1a73e8" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="210" y="56" font-size="11" font-weight="700" fill="#0b57d0">可 verify 的 Sandbox（Env + Eval）</text>
+  <path d="M 156 83 C 180 83, 192 70, 224 70 L 372 70" fill="none" stroke="#80868b" stroke-width="1.4"/>
+  <circle cx="376" cy="70" r="3.5" fill="#80868b"/>
+  <text x="386" y="74" font-size="10.8" fill="#80868b">× 失败直接回滚</text>
+  <path d="M 156 83 L 536 92" fill="none" stroke="#1a73e8" stroke-width="2.4"/>
+  <circle cx="404" cy="89" r="4.5" fill="#1a73e8"/>
+  <text x="414" y="84" font-size="11" font-weight="700" fill="#0b57d0">✓ 验证通过后提交</text>
+  <path d="M 156 83 C 180 83, 192 114, 224 114 L 352 114" fill="none" stroke="#80868b" stroke-width="1.4"/>
+  <circle cx="356" cy="114" r="3.5" fill="#80868b"/>
+  <text x="366" y="118" font-size="10.8" fill="#80868b">× 失败直接回滚</text>
+  <line x1="536" y1="92" x2="578" y2="92" stroke="#1a73e8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <text x="590" y="87" font-size="13" font-weight="700" fill="#0b57d0">稳定拉高 pass@1</text>
+  <text x="590" y="105" font-size="11" fill="#5f6368">依托标准化的 Interface</text>
+  <line x1="12" y1="152" x2="728" y2="152" stroke="#e8eaed" stroke-width="1"/>
+  <text x="12" y="178" font-size="11" font-weight="700" letter-spacing="0.05em" fill="#b04c10">B. 物理世界  pass@K 能到 95%，但没有 Sandbox 就没法提振 pass@1</text>
+  <rect x="12" y="190" width="716" height="32" rx="7" fill="#fdf2ea" stroke="#f4c4a1" stroke-width="1"/>
+  <text x="370" y="210" text-anchor="middle" font-size="11.5" font-weight="600" fill="#b04c10">现实世界不能重来，而单靠数据训一个 verifier 本身和训 policy 一样难，必须在四个环节同时补齐 Sandbox</text>
+  <rect x="12" y="244" width="170" height="92" rx="10" fill="#f3f7fe" stroke="#1a73e8" stroke-width="1.4"/>
+  <text x="97.0" y="268" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.04em" fill="#0b57d0">1 · EVAL 评估与对齐</text>
+  <text x="97.0" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#202124">验证 Sim2Real</text>
+  <text x="97.0" y="315" text-anchor="middle" font-size="10.5" fill="#5f6368">用真实交互对齐 Sim 与 Real</text>
+  <line x1="184" y1="290" x2="192" y2="290" stroke="#1a73e8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="194" y="244" width="170" height="92" rx="10" fill="#f3f7fe" stroke="#1a73e8" stroke-width="1.4"/>
+  <text x="279.0" y="268" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.04em" fill="#0b57d0">2 · ENV 环境</text>
+  <text x="279.0" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#202124">Real ↔ Sim 闭环</text>
+  <text x="279.0" y="315" text-anchor="middle" font-size="10.5" fill="#5f6368">先验建 Sim，反馈修 Sim</text>
+  <line x1="366" y1="290" x2="374" y2="290" stroke="#1a73e8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="376" y="244" width="170" height="92" rx="10" fill="#f3f7fe" stroke="#1a73e8" stroke-width="1.4"/>
+  <text x="461.0" y="268" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.04em" fill="#0b57d0">3 · POLICY 策略</text>
+  <text x="461.0" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#202124">Twin-as-Policy</text>
+  <text x="461.0" y="315" text-anchor="middle" font-size="10.5" fill="#5f6368">并行仿真做 test-time scaling</text>
+  <line x1="548" y1="290" x2="556" y2="290" stroke="#1a73e8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="558" y="244" width="170" height="92" rx="10" fill="#f3f7fe" stroke="#1a73e8" stroke-width="1.4"/>
+  <text x="643.0" y="268" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.04em" fill="#0b57d0">4 · INTERFACE 硬件接口</text>
+  <text x="643.0" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#202124">本体 + 操作环境</text>
+  <text x="643.0" y="315" text-anchor="middle" font-size="10.5" fill="#5f6368">最大化单位空间采样密度</text>
+</svg>

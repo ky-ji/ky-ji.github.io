@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 356" width="740" height="356" role="img" aria-label="Digital domains scale because a Coding Agent has a verifiable sandbox, while Embodied AI must build Eval, Env, Policy, and Hardware Interface for a world that cannot rewind">
+  <title>Digital domains scale because a Coding Agent has a verifiable sandbox, while Embodied AI must build Eval, Env, Policy, and Hardware Interface for a world that cannot rewind</title>
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 z" fill="#202124"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 z" fill="#80868b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 z" fill="#1a73e8"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 z" fill="#d96b27"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-variant-numeric: tabular-nums; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+  <rect width="740" height="356" fill="#ffffff"/>
+
+  <text x="12" y="22" font-size="11" font-weight="700" letter-spacing="0.05em" fill="#0b57d0">A. DIGITAL DOMAINS (MATH &amp; CODE)  EASY TO VERIFY, FAST TO SOLVE</text>
+  <rect x="14" y="54" width="142" height="58" rx="9" fill="#f8f9fa" stroke="#3c4043" stroke-width="1.3"/>
+  <text x="85" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#202124">Coding Agent</text>
+  <text x="85" y="97" text-anchor="middle" font-size="10.5" fill="#5f6368">proposes K candidates</text>
+  <rect x="196" y="38" width="340" height="92" rx="10" fill="#f3f7fe" stroke="#1a73e8" stroke-width="1.3" stroke-dasharray="5 3"/>
+  <text x="210" y="56" font-size="11" font-weight="700" fill="#0b57d0">Verifiable Sandbox (Env + Eval)</text>
+  <path d="M 156 83 C 180 83, 192 70, 224 70 L 372 70" fill="none" stroke="#80868b" stroke-width="1.4"/>
+  <circle cx="376" cy="70" r="3.5" fill="#80868b"/>
+  <text x="386" y="74" font-size="10.8" fill="#80868b">× fail → rewind</text>
+  <path d="M 156 83 L 536 92" fill="none" stroke="#1a73e8" stroke-width="2.4"/>
+  <circle cx="404" cy="89" r="4.5" fill="#1a73e8"/>
+  <text x="414" y="84" font-size="11" font-weight="700" fill="#0b57d0">✓ verified → commit</text>
+  <path d="M 156 83 C 180 83, 192 114, 224 114 L 352 114" fill="none" stroke="#80868b" stroke-width="1.4"/>
+  <circle cx="356" cy="114" r="3.5" fill="#80868b"/>
+  <text x="366" y="118" font-size="10.8" fill="#80868b">× fail → rewind</text>
+  <line x1="536" y1="92" x2="578" y2="92" stroke="#1a73e8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+  <text x="590" y="87" font-size="13" font-weight="700" fill="#0b57d0">Scales pass@1</text>
+  <text x="590" y="105" font-size="11" fill="#5f6368">via standardized Interface</text>
+  <line x1="12" y1="152" x2="728" y2="152" stroke="#e8eaed" stroke-width="1"/>
+  <text x="12" y="178" font-size="11" font-weight="700" letter-spacing="0.05em" fill="#b04c10">B. PHYSICAL WORLD  95% PASS@K CANNOT LIFT PASS@1 WITHOUT A SANDBOX</text>
+  <rect x="12" y="190" width="716" height="32" rx="7" fill="#fdf2ea" stroke="#f4c4a1" stroke-width="1"/>
+  <text x="370" y="210" text-anchor="middle" font-size="11.5" font-weight="600" fill="#b04c10">Real world cannot rewind, and learning a pixel verifier is as hard as learning the policy</text>
+  <rect x="12" y="244" width="170" height="92" rx="10" fill="#f3f7fe" stroke="#1a73e8" stroke-width="1.4"/>
+  <text x="97.0" y="268" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.04em" fill="#0b57d0">1 · EVAL</text>
+  <text x="97.0" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#202124">Verify Sim2Real</text>
+  <text x="97.0" y="315" text-anchor="middle" font-size="10.5" fill="#5f6368">align Sim &amp; Real (RLPF)</text>
+  <line x1="184" y1="290" x2="192" y2="290" stroke="#1a73e8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="194" y="244" width="170" height="92" rx="10" fill="#f3f7fe" stroke="#1a73e8" stroke-width="1.4"/>
+  <text x="279.0" y="268" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.04em" fill="#0b57d0">2 · ENV</text>
+  <text x="279.0" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#202124">Real ↔ Sim Loop</text>
+  <text x="279.0" y="315" text-anchor="middle" font-size="10.5" fill="#5f6368">build &amp; repair Sim live</text>
+  <line x1="366" y1="290" x2="374" y2="290" stroke="#1a73e8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="376" y="244" width="170" height="92" rx="10" fill="#f3f7fe" stroke="#1a73e8" stroke-width="1.4"/>
+  <text x="461.0" y="268" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.04em" fill="#0b57d0">3 · POLICY</text>
+  <text x="461.0" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#202124">Twin-as-Policy</text>
+  <text x="461.0" y="315" text-anchor="middle" font-size="10.5" fill="#5f6368">parallel sim rollouts</text>
+  <line x1="548" y1="290" x2="556" y2="290" stroke="#1a73e8" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+  <rect x="558" y="244" width="170" height="92" rx="10" fill="#f3f7fe" stroke="#1a73e8" stroke-width="1.4"/>
+  <text x="643.0" y="268" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="0.04em" fill="#0b57d0">4 · INTERFACE</text>
+  <text x="643.0" y="293" text-anchor="middle" font-size="13" font-weight="700" fill="#202124">Body + Environment</text>
+  <text x="643.0" y="315" text-anchor="middle" font-size="10.5" fill="#5f6368">high-density sampling</text>
+</svg>

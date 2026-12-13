@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 364" width="740" height="364" role="img" aria-label="SFT provides a human-prior starting point while RL sets the ceiling, making high-density body-and-environment hardware the key to sandbox sampling efficiency">
+  <title>SFT provides a human-prior starting point while RL sets the ceiling, making high-density body-and-environment hardware the key to sandbox sampling efficiency</title>
+  <defs>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 z" fill="#202124"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 z" fill="#80868b"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 z" fill="#1a73e8"/>
+    </marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1.5 L9 5 L0 8.5 z" fill="#d96b27"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; font-variant-numeric: tabular-nums; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+  </style>
+  <rect width="740" height="364" fill="#ffffff"/>
+
+  <rect x="10" y="10" width="326" height="344" rx="12" fill="#f8f9fa" stroke="#e8eaed" stroke-width="1"/>
+  <text x="173" y="34" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="#5f6368">A. SAMPLING VIEW  SFT IS A SUBSET OF RL</text>
+  <rect x="28" y="54" width="290" height="222" rx="14" fill="#f3f7fe" stroke="#1a73e8" stroke-width="1.6"/>
+  <text x="173" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#0b57d0">RL (Real-world feedback)</text>
+  <text x="173" y="99" text-anchor="middle" font-size="10.3" fill="#3c4043">outcome-guided sampling → repairs Sim &amp; sets ceiling</text>
+  <rect x="54" y="164" width="238" height="92" rx="11" fill="#fdf2ea" stroke="#d96b27" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="173" y="196" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b04c10">SFT (Teleop data)</text>
+  <text x="173" y="216" text-anchor="middle" font-size="10.2" fill="#3c4043">human-prior sampling → good start for Sim</text>
+  <line x1="116" y1="164" x2="116" y2="118" stroke="#1a73e8" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="173" y1="164" x2="173" y2="118" stroke="#1a73e8" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <line x1="230" y1="164" x2="230" y2="118" stroke="#1a73e8" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <rect x="26" y="294" width="294" height="40" rx="8" fill="#ffffff" stroke="#aecbfa" stroke-width="1.2"/>
+  <text x="173" y="318" text-anchor="middle" font-size="10.8" font-weight="700" fill="#0b57d0">Bottleneck shifts to sandbox sampling efficiency</text>
+  <rect x="352" y="10" width="378" height="344" rx="12" fill="#ffffff" stroke="#1a73e8" stroke-width="1.5"/>
+  <text x="541" y="34" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing="0.04em" fill="#0b57d0">B. HARDWARE = BODY + ENVIRONMENT</text>
+  <text x="541" y="54" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0b57d0">Standardized cameras &amp; force sensors</text>
+  <circle cx="541" cy="140" r="72" fill="none" stroke="#aecbfa" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <rect x="465" y="136" width="8" height="8" rx="2" fill="#1a73e8"/>
+  <rect x="609" y="136" width="8" height="8" rx="2" fill="#1a73e8"/>
+  <rect x="537" y="64" width="8" height="8" rx="2" fill="#1a73e8"/>
+  <rect x="537" y="208" width="8" height="8" rx="2" fill="#1a73e8"/>
+  <circle cx="541" cy="140" r="58" fill="#f3f7fe" stroke="#1a73e8" stroke-width="1.5"/>
+  <circle cx="541" cy="140" r="38" fill="#ffffff" stroke="#1a73e8" stroke-width="1.3" stroke-dasharray="6 2"/>
+  <text x="454" y="100" text-anchor="end" font-size="10.5" font-weight="600" fill="#0b57d0">Circular bench</text>
+  <line x1="458" y1="98" x2="492" y2="116" stroke="#aecbfa" stroke-width="1"/>
+  <text x="634" y="108" text-anchor="start" font-size="10.3" font-weight="600" fill="#3c4043">Multi-tier shelves</text>
+  <line x1="630" y1="105" x2="577" y2="124" stroke="#80868b" stroke-width="1"/>
+  <text x="642" y="198" text-anchor="start" font-size="10.3" font-weight="600" fill="#3c4043">Multi-arm hub</text>
+  <line x1="638" y1="194" x2="558" y2="152" stroke="#80868b" stroke-width="1" stroke-dasharray="3 2"/>
+  <polyline points="557.3,147.6 576.3,146.9 586.3,161.1" fill="none" stroke="#202124" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="576.3" cy="146.9" r="2.3" fill="#ffffff" stroke="#202124" stroke-width="1.3"/>
+  <circle cx="586.3" cy="161.1" r="3.3" fill="#1a73e8"/>
+  <polyline points="542.6,157.9 552.7,174.0 545.4,189.8" fill="none" stroke="#202124" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="552.7" cy="174.0" r="2.3" fill="#ffffff" stroke="#202124" stroke-width="1.3"/>
+  <circle cx="545.4" cy="189.8" r="3.3" fill="#1a73e8"/>
+  <polyline points="526.3,150.3 517.4,167.2 500.0,168.7" fill="none" stroke="#202124" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="517.4" cy="167.2" r="2.3" fill="#ffffff" stroke="#202124" stroke-width="1.3"/>
+  <circle cx="500.0" cy="168.7" r="3.3" fill="#1a73e8"/>
+  <polyline points="524.7,132.4 505.7,133.1 495.7,118.9" fill="none" stroke="#202124" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="505.7" cy="133.1" r="2.3" fill="#ffffff" stroke="#202124" stroke-width="1.3"/>
+  <circle cx="495.7" cy="118.9" r="3.3" fill="#1a73e8"/>
+  <polyline points="539.4,122.1 529.3,106.0 536.6,90.2" fill="none" stroke="#202124" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="529.3" cy="106.0" r="2.3" fill="#ffffff" stroke="#202124" stroke-width="1.3"/>
+  <circle cx="536.6" cy="90.2" r="3.3" fill="#1a73e8"/>
+  <polyline points="555.7,129.7 564.6,112.8 582.0,111.3" fill="none" stroke="#202124" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="564.6" cy="112.8" r="2.3" fill="#ffffff" stroke="#202124" stroke-width="1.3"/>
+  <circle cx="582.0" cy="111.3" r="3.3" fill="#1a73e8"/>
+  <circle cx="541" cy="140" r="18" fill="#1a73e8" stroke="#ffffff" stroke-width="2"/>
+  <text x="541" y="143.5" text-anchor="middle" font-size="8.8" font-weight="700" fill="#ffffff">6×ARM</text>
+  <rect x="370" y="232" width="342" height="28" rx="7" fill="#0b57d0"/>
+  <text x="541" y="250" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff">Clean Software / Harness Interface</text>
+  <rect x="370" y="270" width="342" height="25" rx="6" fill="#e8f0fe" stroke="#aecbfa" stroke-width="1"/>
+  <text x="541" y="286.5" text-anchor="middle" font-size="11" font-weight="600" fill="#0b57d0">Maximize sampling density per unit space</text>
+  <rect x="370" y="302" width="342" height="25" rx="6" fill="#e8f0fe" stroke="#aecbfa" stroke-width="1"/>
+  <text x="541" y="318.5" text-anchor="middle" font-size="11" font-weight="600" fill="#0b57d0">Standardize &amp; scale Sim2Real</text>
+</svg>
