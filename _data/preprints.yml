@@ -1,15 +1,4 @@
-main:
-  - title: "ProprioVLA: Proprioceptive Self-Grounding for Vision-Language-Action Policies"
-    authors: >-
-      <strong>Kangye Ji</strong>, Lei Bai, Zhibo Wang, Boxue Yang, Ye Li,
-      Chenglei Wu, Yuan Meng, Zhi Wang
-    conference_short: Preprint
-    conference: Preprint.
-    placeholder_links: true
-    pdf: ""
-    code: ""
-    page: ""
-    image: ./assets/img/ProprioVLA.webp
+main: []
 
   # - title: "TMPQ-DM: Joint Timestep Reduction and Quantization Precision Selection for Efficient Diffusion Models"
   #   authors: Haojun Sun, Chen Tang, Zhi Wang, Yuan Meng, <strong>Kangye Ji</strong>, Jingyan Jiang, Xinzhu Ma, Wenwu Zhu
