@@ -3,9 +3,9 @@ main:
     featured: true
     tag: Release
     text: >-
-      Released <strong><a href="https://ky-ji.github.io/oneflow/" target="_blank" rel="noopener">OneFlow</a></strong>,
-      a training-free framework and engine for one-pass action generation with multi-step quality and up to
-      <strong>30.3&times;</strong> speedups across flow policies, VLAs, and WAMs.
+      Released <strong><a href="https://ky-ji.github.io/oneflow/" target="_blank" rel="noopener">OneFlow</a></strong>:
+      multi-step quality in one forward pass and up to <strong>30.3&times;</strong> speedups
+      for any pretrained flow policy, VLA, or WAM, with zero retraining.
     links:
       - label: Paper
         url: https://arxiv.org/pdf/2612.37079
