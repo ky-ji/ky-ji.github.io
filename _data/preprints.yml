@@ -1,4 +1,15 @@
-main: []
+main:
+  - title: "Parallelizing Flows for One-Pass Action Generation"
+    authors: >-
+      <strong>Kangye Ji</strong>, Yanze Zou, Hanyun Cui, Zhijian Fang, Yuzhi Huang,
+      Jingyan Jiang, Chenglei Wu, Yuan Meng, Zhi Wang
+    conference_short: Preprint
+    conference: Preprint.
+    pdf: https://arxiv.org/pdf/2612.37079
+    bibtex: https://arxiv.org/bibtex/2612.37079
+    code: https://github.com/ky-ji/OneFlow
+    page: https://ky-ji.github.io/oneflow/
+    image: ./assets/img/OneFlow.webp
 
   # - title: "TMPQ-DM: Joint Timestep Reduction and Quantization Precision Selection for Efficient Diffusion Models"
   #   authors: Haojun Sun, Chen Tang, Zhi Wang, Yuan Meng, <strong>Kangye Ji</strong>, Jingyan Jiang, Xinzhu Ma, Wenwu Zhu
