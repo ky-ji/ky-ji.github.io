@@ -1,0 +1,65 @@
+main:
+  - date: Dec. 2026
+    featured: true
+    tag: Release
+    text: >-
+      Released <strong><a href="https://ky-ji.github.io/oneflow/" target="_blank" rel="noopener">OneFlow</a></strong>,
+      a training-free framework and engine for one-pass action generation with multi-step quality and up to
+      <strong>30.3&times;</strong> speedups across flow policies, VLAs, and WAMs.
+    links:
+      - label: Paper
+        url: https://arxiv.org/pdf/2612.37079
+      - label: Code
+        url: https://github.com/ky-ji/OneFlow
+      - label: Project Page
+        url: https://ky-ji.github.io/oneflow/
+
+  - date: Dec. 2026
+    text: >-
+      <a href="https://openreview.net/pdf?id=KvnInP7Vy6" target="_blank" rel="noopener">S<sup>3</sup>-VLA</a>
+      and <a href="https://arxiv.org/pdf/2610.10079" target="_blank" rel="noopener">RealtimeWAM</a>
+      accepted to <span class="news-venue">ICLR 2027</span>
+
+  - date: Dec. 2026
+    text: >-
+      <a href="https://arxiv.org/pdf/2612.17132" target="_blank" rel="noopener">WM4VLA</a>,
+      <a href="https://arxiv.org/pdf/2612.22331" target="_blank" rel="noopener">Drift-JEPA</a>,
+      and <a href="https://arxiv.org/pdf/2612.15336" target="_blank" rel="noopener">VLM Calibration</a>
+      accepted to <span class="news-venue">AAAI 2027</span>
+
+  - date: Sep. 2026
+    text: >-
+      <a href="https://arxiv.org/pdf/2605.29438" target="_blank" rel="noopener">ElegantVLA</a>
+      accepted to <span class="news-venue">NeurIPS 2026</span> and
+      <a href="https://arxiv.org/pdf/2512.15773" target="_blank" rel="noopener">TS-DP</a>
+      to <span class="news-venue">IEEE TMM</span>
+
+  - date: Jul. 2026
+    text: >-
+      <a href="https://arxiv.org/pdf/2603.12939" target="_blank" rel="noopener">RoboStream</a>
+      accepted to <span class="news-venue">ECCV 2026</span> and
+      <a href="https://arxiv.org/pdf/2607.20293" target="_blank" rel="noopener">EVO</a>
+      to <span class="news-venue">PRCV 2026</span>
+
+  - date: May 2026
+    text: >-
+      <a href="https://arxiv.org/pdf/2601.12894" target="_blank" rel="noopener">Sparse ActionGen</a>
+      accepted to <span class="news-venue">ICML 2026</span>
+
+  - date: Feb. 2026
+    text: >-
+      <a href="https://arxiv.org/pdf/2605.13316" target="_blank" rel="noopener">Test-time Sparsity</a>
+      accepted to <span class="news-venue">CVPR 2026</span>
+
+  - date: Jan. 2026
+    text: >-
+      <a href="https://arxiv.org/pdf/2506.13456" target="_blank" rel="noopener">BAC</a>
+      and <a href="https://arxiv.org/pdf/2506.12723" target="_blank" rel="noopener">SP-VLA</a>
+      accepted to <span class="news-venue">ICLR 2026</span>
+
+  - date: Nov. 2025
+    text: >-
+      <a href="https://arxiv.org/pdf/2405.17137" target="_blank" rel="noopener">Jump-teaching</a>
+      and <a href="https://arxiv.org/pdf/2412.05012" target="_blank" rel="noopener">SAMCL</a>
+      <span class="news-note">Oral</span>
+      accepted to <span class="news-venue">AAAI 2026</span>
