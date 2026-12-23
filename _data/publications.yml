@@ -87,6 +87,17 @@ main:
     image: ./assets/img/RealtimeWAM.webp
 
 
+  - title: "Drift-JEPA: Drift-Aware Joint-Embedding Predictive World Models for Long-Horizon Visual Planning"
+    authors: >-
+      Menghao Yin, Jiaju Yin, Ke Zhang, <strong>Kangye Ji</strong>,
+      Zhenhui Zhang, Taoguang Dai, Xiyue Dong, Renjing Xu
+    conference_short: AAAI
+    conference: The Association for the Advancement of Artificial Intelligence <strong>(AAAI)</strong>, 2027.
+    pdf: https://arxiv.org/pdf/2612.22331
+    bibtex: https://arxiv.org/bibtex/2612.22331
+    image: ./assets/img/Drift-JEPA.webp
+
+
   - title: "Rethinking Calibration for Vision-Language Model Weight Pruning: Source Selection, Stream Design, and Module-Specific Sensitivity"
     authors: Hanyun Cui, Fansen Meng, Yuan Meng, Yufeng Yao, <strong>Kangye Ji</strong>, Zhi Wang
     conference_short: AAAI
