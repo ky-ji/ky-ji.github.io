@@ -1537,7 +1537,7 @@ p.table-note { margin: 12px 4px 0; font-size: 13px; line-height: 1.5; color: var
 /* ---------- 6. Overview film: the inline cinema card ---------- */
 .cinema { max-width: 1120px; margin: 56px auto 0; padding: 14px; border: 1px solid var(--hairline); border-radius: var(--r); background: var(--page); box-shadow: var(--shadow-lift); }
 .cinema-frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; isolation: isolate; border-radius: 18px; background: #000000; cursor: pointer; }
-.cinema-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000000; }
+.cinema-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #F3F1EC; }
 .cinema-poster {
   position: absolute;
   inset: 0;
@@ -1545,7 +1545,7 @@ p.table-note { margin: 12px 4px 0; font-size: 13px; line-height: 1.5; color: var
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: #000000;
+  background: #F3F1EC;
   pointer-events: none;
   opacity: 1;
   transform: scale(1);
@@ -1563,19 +1563,19 @@ p.table-note { margin: 12px 4px 0; font-size: 13px; line-height: 1.5; color: var
   width: 60px;
   height: 60px;
   margin: -30px 0 0 -30px;
-  border: 1px solid rgba(176, 210, 255, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.36);
   border-radius: 50%;
-  background: rgba(14, 19, 29, 0.82);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 28px rgba(0, 0, 0, 0.58);
+  background: rgba(35, 80, 230, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 28px rgba(35, 80, 230, 0.36);
   -webkit-backdrop-filter: var(--blur);
   backdrop-filter: var(--blur);
-  color: #f4f8ff;
+  color: #ffffff;
   pointer-events: none;
   transition: opacity 0.25s ease, transform 0.28s var(--ease), background-color 0.25s ease, border-color 0.25s ease, top 0s linear 0.3s;
 }
-.cinema:not(.is-started) .cinema-big { top: 66%; }
+.cinema:not(.is-started) .cinema-big { top: 86%; }
 .cinema-big svg { width: 22px; height: 22px; margin-left: 3px; }
-.cinema-frame:hover .cinema-big { background: rgba(20, 30, 48, 0.9); border-color: rgba(140, 192, 255, 0.78); transform: scale(1.07); }
+.cinema-frame:hover .cinema-big { background: #1B42C7; border-color: rgba(255, 255, 255, 0.56); transform: scale(1.07); }
 .cinema[data-state="playing"] .cinema-big, .cinema.is-started[data-state="paused"] .cinema-big { opacity: 0; }
 .cinema.is-started[data-state="paused"] .cinema-frame:hover .cinema-big { opacity: 1; }
 .cinema-note { position: absolute; left: 50%; top: 50%; z-index: 3; transform: translate(-50%, -50%); margin: 0; padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 15px; white-space: nowrap; }
